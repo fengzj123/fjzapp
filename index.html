@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>可爱狗狗展示 🐕</title>
+    <title>可爱宠物展示 🐕🐱</title>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
     <style>
         * {
@@ -85,15 +85,40 @@
             z-index: 1;
         }
 
-        /* 狗狗卡片网格 */
-        .dog-grid {
+        /* 分区标题 */
+        .section-title {
+            font-size: 2rem;
+            text-align: center;
+            margin: 50px 0 30px;
+            position: relative;
+        }
+
+        .section-title.dogs {
+            color: #ffd700;
+        }
+
+        .section-title.cats {
+            color: #ff9a9e;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, currentColor, transparent);
+            margin: 15px auto 0;
+        }
+
+        /* 卡片网格 */
+        .pet-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 30px;
             padding: 20px 0;
         }
 
-        .dog-card {
+        .pet-card {
             background: rgba(255,255,255,0.08);
             backdrop-filter: blur(10px);
             border-radius: 24px;
@@ -103,20 +128,24 @@
             cursor: pointer;
         }
 
-        .dog-card:hover {
+        .pet-card:hover {
             transform: translateY(-10px) scale(1.02);
             box-shadow: 0 30px 60px rgba(0,0,0,0.3);
             border-color: rgba(255,215,0,0.5);
         }
 
-        .dog-image {
+        .pet-card.cat-card:hover {
+            border-color: rgba(255,154,158,0.5);
+        }
+
+        .pet-image {
             width: 100%;
             height: 280px;
             object-fit: cover;
             transition: transform 0.5s;
         }
 
-        .dog-card:hover .dog-image {
+        .pet-card:hover .pet-image {
             transform: scale(1.1);
         }
 
@@ -129,33 +158,45 @@
             position: absolute;
             top: 15px;
             right: 15px;
-            background: linear-gradient(135deg, #ff6b6b, #c44569);
             padding: 8px 16px;
             border-radius: 30px;
             font-size: 0.85rem;
             font-weight: 500;
-            box-shadow: 0 4px 15px rgba(196, 69, 105, 0.4);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
         }
 
-        .dog-info {
+        .breed-badge.dog-badge {
+            background: linear-gradient(135deg, #ff6b6b, #c44569);
+        }
+
+        .breed-badge.cat-badge {
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            color: #333;
+        }
+
+        .pet-info {
             padding: 25px;
         }
 
-        .dog-name {
+        .pet-name {
             font-size: 1.5rem;
             font-weight: 700;
             margin-bottom: 8px;
             color: #ffd700;
         }
 
-        .dog-desc {
+        .cat-card .pet-name {
+            color: #ff9a9e;
+        }
+
+        .pet-desc {
             font-size: 0.95rem;
             color: rgba(255,255,255,0.7);
             line-height: 1.6;
             margin-bottom: 15px;
         }
 
-        .dog-stats {
+        .pet-stats {
             display: flex;
             justify-content: space-between;
             padding-top: 15px;
@@ -228,7 +269,10 @@
         .carousel-title {
             font-size: 2rem;
             margin-bottom: 40px;
-            color: #ffd700;
+            background: linear-gradient(120deg, #ffd700, #ff9a9e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
         .carousel {
@@ -312,7 +356,7 @@
         /* 响应式 */
         @media (max-width: 768px) {
             h1 { font-size: 2.2rem; }
-            .dog-grid { grid-template-columns: 1fr; }
+            .pet-grid { grid-template-columns: 1fr; }
             .carousel { height: 350px; }
             .carousel-item { width: 260px; }
         }
@@ -375,8 +419,8 @@
     <div class="stars" id="stars"></div>
 
     <header>
-        <h1>🐕 可爱狗狗展示 🐕</h1>
-        <p class="subtitle">发现世界上最可爱的狗狗品种</p>
+        <h1>🐕🐱 可爱宠物展示 🐕🐱</h1>
+        <p class="subtitle">发现世界上最可爱的狗狗和猫咪</p>
     </header>
 
     <main>
@@ -385,36 +429,37 @@
             <div class="feature-card">
                 <div class="feature-icon">🏆</div>
                 <div class="feature-title">精选品种</div>
-                <div class="feature-desc">汇集全球最受欢迎狗狗品种的高清图片</div>
+                <div class="feature-desc">汇集全球最受欢迎的猫狗品种高清图片</div>
             </div>
             <div class="feature-card">
                 <div class="feature-icon">📸</div>
                 <div class="feature-title">精美图片</div>
-                <div class="feature-desc">每一张图片都经过精心挑选，展现狗狗的可爱瞬间</div>
+                <div class="feature-desc">每一张图片都经过精心挑选，展现宠物的可爱瞬间</div>
             </div>
             <div class="feature-card">
                 <div class="feature-icon">💖</div>
                 <div class="feature-title">爱心分享</div>
-                <div class="feature-desc">与爱狗人士一起分享这份温暖和快乐</div>
+                <div class="feature-desc">与宠物爱好者一起分享这份温暖和快乐</div>
             </div>
             <div class="feature-card">
                 <div class="feature-icon">🌟</div>
                 <div class="feature-title">每日更新</div>
-                <div class="feature-desc">持续更新，为你带来更多可爱的狗狗内容</div>
+                <div class="feature-desc">持续更新，为你带来更多可爱的宠物内容</div>
             </div>
         </div>
 
         <!-- 狗狗卡片区 -->
-        <div class="dog-grid">
-            <div class="dog-card">
+        <h2 class="section-title dogs">🐕 可爱狗狗 🐕</h2>
+        <div class="pet-grid">
+            <div class="pet-card">
                 <div class="image-container">
-                    <img class="dog-image" src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=800" alt="金毛">
-                    <span class="breed-badge">金毛寻回犬</span>
+                    <img class="pet-image" src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=800" alt="金毛">
+                    <span class="breed-badge dog-badge">金毛寻回犬</span>
                 </div>
-                <div class="dog-info">
-                    <h3 class="dog-name">Golden 🐕</h3>
-                    <p class="dog-desc">温柔友善的大家庭理想成员，喜欢和人亲近，是出色的治疗犬和导盲犬。</p>
-                    <div class="dog-stats">
+                <div class="pet-info">
+                    <h3 class="pet-name">Golden 🐕</h3>
+                    <p class="pet-desc">温柔友善的大家庭理想成员，喜欢和人亲近，是出色的治疗犬和导盲犬。</p>
+                    <div class="pet-stats">
                         <div class="stat">
                             <div class="stat-value">12-14</div>
                             <div class="stat-label">寿命(年)</div>
@@ -431,15 +476,15 @@
                 </div>
             </div>
 
-            <div class="dog-card">
+            <div class="pet-card">
                 <div class="image-container">
-                    <img class="dog-image" src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=800" alt="哈士奇">
-                    <span class="breed-badge">西伯利亚雪橇犬</span>
+                    <img class="pet-image" src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=800" alt="哈士奇">
+                    <span class="breed-badge dog-badge">西伯利亚雪橇犬</span>
                 </div>
-                <div class="dog-info">
-                    <h3 class="dog-name">Husky 🐺</h3>
-                    <p class="dog-desc">帅气与逗比并存的大型犬，拥有迷人的蓝眼睛和超高的智商与拆家能力。</p>
-                    <div class="dog-stats">
+                <div class="pet-info">
+                    <h3 class="pet-name">Husky 🐺</h3>
+                    <p class="pet-desc">帅气与逗比并存的大型犬，拥有迷人的蓝眼睛和超高的智商与拆家能力。</p>
+                    <div class="pet-stats">
                         <div class="stat">
                             <div class="stat-value">12-14</div>
                             <div class="stat-label">寿命(年)</div>
@@ -456,15 +501,15 @@
                 </div>
             </div>
 
-            <div class="dog-card">
+            <div class="pet-card">
                 <div class="image-container">
-                    <img class="dog-image" src="https://images.unsplash.com/photo-1587764379873-97837921fd44?w=800" alt="柯基">
-                    <span class="breed-badge">彭布罗克威尔士柯基</span>
+                    <img class="pet-image" src="https://images.unsplash.com/photo-1587764379873-97837921fd44?w=800" alt="柯基">
+                    <span class="breed-badge dog-badge">彭布罗克威尔士柯基</span>
                 </div>
-                <div class="dog-info">
-                    <h3 class="dog-name">Corgi 🐶</h3>
-                    <p class="dog-desc">小短腿大屁股的代表，英国女王最爱的品种！活泼好动，圆润可爱。</p>
-                    <div class="dog-stats">
+                <div class="pet-info">
+                    <h3 class="pet-name">Corgi 🐶</h3>
+                    <p class="pet-desc">小短腿大屁股的代表，英国女王最爱的品种！活泼好动，圆润可爱。</p>
+                    <div class="pet-stats">
                         <div class="stat">
                             <div class="stat-value">12-15</div>
                             <div class="stat-label">寿命(年)</div>
@@ -481,15 +526,15 @@
                 </div>
             </div>
 
-            <div class="dog-card">
+            <div class="pet-card">
                 <div class="image-container">
-                    <img class="dog-image" src="https://images.unsplash.com/photo-1596492784531-6e6eb5ea9993?w=800" alt="萨摩耶">
-                    <span class="breed-badge">萨摩耶犬</span>
+                    <img class="pet-image" src="https://images.unsplash.com/photo-1596492784531-6e6eb5ea9993?w=800" alt="萨摩耶">
+                    <span class="breed-badge dog-badge">萨摩耶犬</span>
                 </div>
-                <div class="dog-info">
-                    <h3 class="dog-name">Samoyed ❄️</h3>
-                    <p class="dog-desc">微笑天使本使！一身雪白毛发配上治愈系笑容，让人看了就心情好。</p>
-                    <div class="dog-stats">
+                <div class="pet-info">
+                    <h3 class="pet-name">Samoyed ❄️</h3>
+                    <p class="pet-desc">微笑天使本使！一身雪白毛发配上治愈系笑容，让人看了就心情好。</p>
+                    <div class="pet-stats">
                         <div class="stat">
                             <div class="stat-value">12-14</div>
                             <div class="stat-label">寿命(年)</div>
@@ -506,15 +551,15 @@
                 </div>
             </div>
 
-            <div class="dog-card">
+            <div class="pet-card">
                 <div class="image-container">
-                    <img class="dog-image" src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?w=800" alt="拉布拉多">
-                    <span class="breed-badge">拉布拉多寻回犬</span>
+                    <img class="pet-image" src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?w=800" alt="拉布拉多">
+                    <span class="breed-badge dog-badge">拉布拉多寻回犬</span>
                 </div>
-                <div class="dog-info">
-                    <h3 class="dog-name">Labrador 🐕‍🦺</h3>
-                    <p class="dog-desc">全球最受欢迎的犬种之一，忠诚友好，聪明易训练，是最佳家庭伴侣。</p>
-                    <div class="dog-stats">
+                <div class="pet-info">
+                    <h3 class="pet-name">Labrador 🐕‍🦺</h3>
+                    <p class="pet-desc">全球最受欢迎的犬种之一，忠诚友好，聪明易训练，是最佳家庭伴侣。</p>
+                    <div class="pet-stats">
                         <div class="stat">
                             <div class="stat-value">10-12</div>
                             <div class="stat-label">寿命(年)</div>
@@ -531,15 +576,15 @@
                 </div>
             </div>
 
-            <div class="dog-card">
+            <div class="pet-card">
                 <div class="image-container">
-                    <img class="dog-image" src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=800" alt="柴犬">
-                    <span class="breed-badge">日本柴犬</span>
+                    <img class="pet-image" src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=800" alt="柴犬">
+                    <span class="breed-badge dog-badge">日本柴犬</span>
                 </div>
-                <div class="dog-info">
-                    <h3 class="dog-name">Shiba Inu 🦊</h3>
-                    <p class="dog-desc">来自日本的网红犬种，表情包界的顶流！性格独立但对主人忠诚。</p>
-                    <div class="dog-stats">
+                <div class="pet-info">
+                    <h3 class="pet-name">Shiba Inu 🦊</h3>
+                    <p class="pet-desc">来自日本的网红犬种，表情包界的顶流！性格独立但对主人忠诚。</p>
+                    <div class="pet-stats">
                         <div class="stat">
                             <div class="stat-value">12-15</div>
                             <div class="stat-label">寿命(年)</div>
@@ -550,6 +595,160 @@
                         </div>
                         <div class="stat">
                             <div class="stat-value">35-43</div>
+                            <div class="stat-label">身高(cm)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 猫咪卡片区 -->
+        <h2 class="section-title cats">🐱 可爱猫咪 🐱</h2>
+        <div class="pet-grid">
+            <div class="pet-card cat-card">
+                <div class="image-container">
+                    <img class="pet-image" src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=800" alt="橘猫">
+                    <span class="breed-badge cat-badge">橘猫</span>
+                </div>
+                <div class="pet-info">
+                    <h3 class="pet-name">Orange Cat 🐱</h3>
+                    <p class="pet-desc">"十个橘猫九个胖，还有一个特别胖"！贪吃爱撒娇，是行走的小暖炉。</p>
+                    <div class="pet-stats">
+                        <div class="stat">
+                            <div class="stat-value">12-16</div>
+                            <div class="stat-label">寿命(年)</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">4-7</div>
+                            <div class="stat-label">体重(kg)</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">20-25</div>
+                            <div class="stat-label">身高(cm)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pet-card cat-card">
+                <div class="image-container">
+                    <img class="pet-image" src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?w=800" alt="英短">
+                    <span class="breed-badge cat-badge">英国短毛猫</span>
+                </div>
+                <div class="pet-info">
+                    <h3 class="pet-name">British Shorthair 🐱</h3>
+                    <p class="pet-desc">圆润的脸庞加上包子脸，深受喜爱。性格安静温柔，是完美的公寓猫。</p>
+                    <div class="pet-stats">
+                        <div class="stat">
+                            <div class="stat-value">12-17</div>
+                            <div class="stat-label">寿命(年)</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">4-8</div>
+                            <div class="stat-label">体重(kg)</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">30-35</div>
+                            <div class="stat-label">身高(cm)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pet-card cat-card">
+                <div class="image-container">
+                    <img class="pet-image" src="https://images.unsplash.com/photo-1519052537078-e6302a4968d4?w=800" alt="布偶">
+                    <span class="breed-badge cat-badge">布偶猫</span>
+                </div>
+                <div class="pet-info">
+                    <h3 class="pet-name">Ragdoll 🎀</h3>
+                    <p class="pet-desc">猫界的"小公主"！蓝眼睛仙气十足，性格极其温顺，喜欢被人抱着。</p>
+                    <div class="pet-stats">
+                        <div class="stat">
+                            <div class="stat-value">12-17</div>
+                            <div class="stat-label">寿命(年)</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">4-9</div>
+                            <div class="stat-label">体重(kg)</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">35-40</div>
+                            <div class="stat-label">身高(cm)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pet-card cat-card">
+                <div class="image-container">
+                    <img class="pet-image" src="https://images.unsplash.com/photo-1495360010541-f48722b34f7d?w=800" alt="暹罗">
+                    <span class="breed-badge cat-badge">暹罗猫</span>
+                </div>
+                <div class="pet-info">
+                    <h3 class="pet-name">Siamese 👑</h3>
+                    <p class="pet-desc">来自泰国的贵族猫，拥有独特的蓝眸和重点色毛色。超级粘人，话还特别多！</p>
+                    <div class="pet-stats">
+                        <div class="stat">
+                            <div class="stat-value">12-20</div>
+                            <div class="stat-label">寿命(年)</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">3-5</div>
+                            <div class="stat-label">体重(kg)</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">28-32</div>
+                            <div class="stat-label">身高(cm)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pet-card cat-card">
+                <div class="image-container">
+                    <img class="pet-image" src="https://images.unsplash.com/photo-1518791841217-8f162f1912da?w=800" alt="美短">
+                    <span class="breed-badge cat-badge">美国短毛猫</span>
+                </div>
+                <div class="pet-info">
+                    <h3 class="pet-name">American Shorthair 🐱</h3>
+                    <p class="pet-desc">天生捕鼠高手，身材矫健。性格活泼又稳重，是美国最受欢迎的猫咪。</p>
+                    <div class="pet-stats">
+                        <div class="stat">
+                            <div class="stat-value">15-20</div>
+                            <div class="stat-label">寿命(年)</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">4-7</div>
+                            <div class="stat-label">体重(kg)</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">30-35</div>
+                            <div class="stat-label">身高(cm)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pet-card cat-card">
+                <div class="image-container">
+                    <img class="pet-image" src="https://images.unsplash.com/photo-1571566882372-1598d88abd90?w=800" alt="缅因猫">
+                    <span class="breed-badge cat-badge">缅因猫</span>
+                </div>
+                <div class="pet-info">
+                    <h3 class="pet-name">Maine Coon 🦁</h3>
+                    <p class="pet-desc">猫咪界的"温柔巨人"！体型巨大但性格超级温柔，被称为"狗狗猫"。</p>
+                    <div class="pet-stats">
+                        <div class="stat">
+                            <div class="stat-value">12-15</div>
+                            <div class="stat-label">寿命(年)</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">5-11</div>
+                            <div class="stat-label">体重(kg)</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">25-40</div>
                             <div class="stat-label">身高(cm)</div>
                         </div>
                     </div>
@@ -568,10 +767,10 @@
                     <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=600" alt="哈士奇" style="width:100%;border-radius:20px;">
                 </div>
                 <div class="carousel-item">
-                    <img src="https://images.unsplash.com/photo-1587764379873-97837921fd44?w=600" alt="柯基" style="width:100%;border-radius:20px;">
+                    <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=600" alt="橘猫" style="width:100%;border-radius:20px;">
                 </div>
                 <div class="carousel-item prev">
-                    <img src="https://images.unsplash.com/photo-1596492784531-6e6eb5ea9993?w=600" alt="萨摩耶" style="width:100%;border-radius:20px;">
+                    <img src="https://images.unsplash.com/photo-1519052537078-e6302a4968d4?w=600" alt="布偶猫" style="width:100%;border-radius:20px;">
                 </div>
             </div>
             <div class="carousel-controls">
@@ -582,7 +781,7 @@
     </main>
 
     <footer>
-        <p class="footer-text">Made with <span>❤️</span> | 狗狗展示页面 © 2024</p>
+        <p class="footer-text">Made with <span>❤️</span> | 可爱宠物展示 © 2024</p>
     </footer>
 
     <script>
