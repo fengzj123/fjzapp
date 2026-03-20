@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>可爱狗狗展示 🐕</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* 星空背景 */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle 2s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* 头部 */
+        header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            background: linear-gradient(120deg, #ffd700, #ff6b6b, #c44569, #ffd700);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient 3s ease infinite;
+            margin-bottom: 15px;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.7);
+            font-weight: 300;
+        }
+
+        /* 主体内容 */
+        main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 狗狗卡片网格 */
+        .dog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            padding: 20px 0;
+        }
+
+        .dog-card {
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(255,255,255,0.1);
+            cursor: pointer;
+        }
+
+        .dog-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            border-color: rgba(255,215,0,0.5);
+        }
+
+        .dog-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .dog-card:hover .dog-image {
+            transform: scale(1.1);
+        }
+
+        .image-container {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .breed-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, #ff6b6b, #c44569);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            box-shadow: 0 4px 15px rgba(196, 69, 105, 0.4);
+        }
+
+        .dog-info {
+            padding: 25px;
+        }
+
+        .dog-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #ffd700;
+        }
+
+        .dog-desc {
+            font-size: 0.95rem;
+            color: rgba(255,255,255,0.7);
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .dog-stats {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #ff6b6b;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.5);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* 特色展示区 */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 60px 0;
+        }
+
+        .feature-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+            border-radius: 20px;
+            padding: 35px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            background: linear-gradient(145deg, rgba(255,255,255,0.15), rgba(255,255,255,0.08));
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .feature-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #ffd700;
+        }
+
+        .feature-desc {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.6);
+            line-height: 1.6;
+        }
+
+        /* 轮播区 */
+        .carousel-section {
+            margin: 80px 0;
+            text-align: center;
+        }
+
+        .carousel-title {
+            font-size: 2rem;
+            margin-bottom: 40px;
+            color: #ffd700;
+        }
+
+        .carousel {
+            position: relative;
+            height: 400px;
+            perspective: 1000px;
+        }
+
+        .carousel-item {
+            position: absolute;
+            width: 300px;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            opacity: 0.5;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            pointer-events: none;
+        }
+
+        .carousel-item.active {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+            z-index: 10;
+        }
+
+        .carousel-item.prev,
+        .carousel-item.next {
+            opacity: 0.7;
+            z-index: 5;
+        }
+
+        .carousel-item.prev {
+            transform: translate(-120%, -50%) scale(0.85);
+        }
+
+        .carousel-item.next {
+            transform: translate(20%, -50%) scale(0.85);
+        }
+
+        .carousel-controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .carousel-btn {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #fff;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .carousel-btn:hover {
+            background: rgba(255,215,0,0.3);
+            border-color: #ffd700;
+        }
+
+        /* 底部 */
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(0,0,0,0.2);
+            margin-top: 80px;
+        }
+
+        .footer-text {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.5);
+        }
+
+        .footer-text span {
+            color: #ff6b6b;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            .dog-grid { grid-template-columns: 1fr; }
+            .carousel { height: 350px; }
+            .carousel-item { width: 260px; }
+        }
+
+        /* 加载动画 */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #1a1a2e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s;
+        }
+
+        .loading-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader {
+            width: 80px;
+            height: 80px;
+            position: relative;
+        }
+
+        .loader::before,
+        .loader::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffd700, #ff6b6b);
+            animation: pulse 1.5s infinite;
+        }
+
+        .loader::after {
+            animation-delay: 0.5s;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.8); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(0.8); opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 加载动画 -->
+    <div class="loading-overlay" id="loader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- 星空背景 -->
+    <div class="stars" id="stars"></div>
+
+    <header>
+        <h1>🐕 可爱狗狗展示 🐕</h1>
+        <p class="subtitle">发现世界上最可爱的狗狗品种</p>
+    </header>
+
+    <main>
+        <!-- 特色区 -->
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">🏆</div>
+                <div class="feature-title">精选品种</div>
+                <div class="feature-desc">汇集全球最受欢迎狗狗品种的高清图片</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📸</div>
+                <div class="feature-title">精美图片</div>
+                <div class="feature-desc">每一张图片都经过精心挑选，展现狗狗的可爱瞬间</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💖</div>
+                <div class="feature-title">爱心分享</div>
+                <div class="feature-desc">与爱狗人士一起分享这份温暖和快乐</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌟</div>
+                <div class="feature-title">每日更新</div>
+                <div class="feature-desc">持续更新，为你带来更多可爱的狗狗内容</div>
+            </div>
+        </div>
+
+        <!-- 狗狗卡片区 -->
+        <div class="dog-grid">
+            <div class="dog-card">
+                <div class="image-container">
+                    <img class="dog-image" src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=800" alt="金毛">
+                    <span class="breed-badge">金毛寻回犬</span>
+                </div>
+                <div class="dog-info">
+                    <h3 class="dog-name">Golden 🐕</h3>
+                    <p class="dog-desc">温柔友善的大家庭理想成员，喜欢和人亲近，是出色的治疗犬和导盲犬。</p>
+                    <div class="dog-stats">
+                        <div class="stat">
+                            <div class="stat-value">12-14</div>
+                            <div class="stat-label">寿命(年)</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">25-34</div>
+                            <div class="stat-label">体重(kg)</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">55-61</div>
+                            <div class="stat-label">身高(cm)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dog-card">
+                <div class="image-container">
+                    <img class="dog-image" src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=800" alt="哈士奇">
+                    <span class="breed-badge">西伯利亚雪橇犬</span>
+                </div>
+                <div class="dog-info">
+                    <h3 class="dog-name">Husky 🐺</h3>
+                    <p class="dog-desc">帅气与逗比并存的大型犬，拥有迷人的蓝眼睛和超高的智商与拆家能力。</p>
+                    <div class="dog-stats">
+                        <div class="stat">
+                            <div class="stat-value">12-14</div>
+                            <div class="stat-label">寿命(年)</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">20-27</div>
+                            <div class="stat-label">体重(kg)</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">50-60</div>
+                            <div class="stat-label">身高(cm)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dog-card">
+                <div class="image-container">
+                    <img class="dog-image" src="https://images.unsplash.com/photo-1587764379873-97837921fd44?w=800" alt="柯基">
+                    <span class="breed-badge">彭布罗克威尔士柯基</span>
+                </div>
+                <div class="dog-info">
+                    <h3 class="dog-name">Corgi 🐶</h3>
+                    <p class="dog-desc">小短腿大屁股的代表，英国女王最爱的品种！活泼好动，圆润可爱。</p>
+                    <div class="dog-stats">
+                        <div class="stat">
+                            <div class="stat-value">12-15</div>
+                            <div class="stat-label">寿命(年)</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">10-14</div>
+                            <div class="stat-label">体重(kg)</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">25-30</div>
+                            <div class="stat-label">身高(cm)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dog-card">
+                <div class="image-container">
+                    <img class="dog-image" src="https://images.unsplash.com/photo-1596492784531-6e6eb5ea9993?w=800" alt="萨摩耶">
+                    <span class="breed-badge">萨摩耶犬</span>
+                </div>
+                <div class="dog-info">
+                    <h3 class="dog-name">Samoyed ❄️</h3>
+                    <p class="dog-desc">微笑天使本使！一身雪白毛发配上治愈系笑容，让人看了就心情好。</p>
+                    <div class="dog-stats">
+                        <div class="stat">
+                            <div class="stat-value">12-14</div>
+                            <div class="stat-label">寿命(年)</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">20-30</div>
+                            <div class="stat-label">体重(kg)</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">48-60</div>
+                            <div class="stat-label">身高(cm)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dog-card">
+                <div class="image-container">
+                    <img class="dog-image" src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?w=800" alt="拉布拉多">
+                    <span class="breed-badge">拉布拉多寻回犬</span>
+                </div>
+                <div class="dog-info">
+                    <h3 class="dog-name">Labrador 🐕‍🦺</h3>
+                    <p class="dog-desc">全球最受欢迎的犬种之一，忠诚友好，聪明易训练，是最佳家庭伴侣。</p>
+                    <div class="dog-stats">
+                        <div class="stat">
+                            <div class="stat-value">10-12</div>
+                            <div class="stat-label">寿命(年)</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">25-36</div>
+                            <div class="stat-label">体重(kg)</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">55-62</div>
+                            <div class="stat-label">身高(cm)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dog-card">
+                <div class="image-container">
+                    <img class="dog-image" src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=800" alt="柴犬">
+                    <span class="breed-badge">日本柴犬</span>
+                </div>
+                <div class="dog-info">
+                    <h3 class="dog-name">Shiba Inu 🦊</h3>
+                    <p class="dog-desc">来自日本的网红犬种，表情包界的顶流！性格独立但对主人忠诚。</p>
+                    <div class="dog-stats">
+                        <div class="stat">
+                            <div class="stat-value">12-15</div>
+                            <div class="stat-label">寿命(年)</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">8-12</div>
+                            <div class="stat-label">体重(kg)</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">35-43</div>
+                            <div class="stat-label">身高(cm)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 轮播展示 -->
+        <div class="carousel-section">
+            <h2 class="carousel-title">精选推荐 ✨</h2>
+            <div class="carousel" id="carousel">
+                <div class="carousel-item active">
+                    <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=600" alt="金毛" style="width:100%;border-radius:20px;">
+                </div>
+                <div class="carousel-item next">
+                    <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=600" alt="哈士奇" style="width:100%;border-radius:20px;">
+                </div>
+                <div class="carousel-item">
+                    <img src="https://images.unsplash.com/photo-1587764379873-97837921fd44?w=600" alt="柯基" style="width:100%;border-radius:20px;">
+                </div>
+                <div class="carousel-item prev">
+                    <img src="https://images.unsplash.com/photo-1596492784531-6e6eb5ea9993?w=600" alt="萨摩耶" style="width:100%;border-radius:20px;">
+                </div>
+            </div>
+            <div class="carousel-controls">
+                <button class="carousel-btn" onclick="moveCarousel(-1)">◀</button>
+                <button class="carousel-btn" onclick="moveCarousel(1)">▶</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p class="footer-text">Made with <span>❤️</span> | 狗狗展示页面 © 2024</p>
+    </footer>
+
+    <script>
+        // 生成星空背景
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = Math.random() * 3 + 1 + 'px';
+                star.style.height = star.style.width;
+                star.style.animationDelay = Math.random() * 2 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // 加载完成后隐藏加载动画
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 800);
+        });
+
+        // 轮播功能
+        let currentIndex = 0;
+        const items = document.querySelectorAll('.carousel-item');
+        const total = items.length;
+
+        function moveCarousel(direction) {
+            items[currentIndex].classList.remove('active', 'prev', 'next');
+            
+            if (direction === 1) {
+                items[currentIndex].classList.add('prev');
+                currentIndex = (currentIndex + 1) % total;
+            } else {
+                items[currentIndex].classList.add('next');
+                currentIndex = (currentIndex - 1 + total) % total;
+            }
+            
+            items[currentIndex].classList.add('active');
+            
+            // 更新其他卡片位置
+            items.forEach((item, i) => {
+                if (i !== currentIndex) {
+                    item.classList.remove('prev', 'next', 'active');
+                    const diff = (i - currentIndex + total) % total;
+                    if (diff === 1) item.classList.add('next');
+                    else if (diff === total - 1) item.classList.add('prev');
+                }
+            });
+        }
+
+        // 自动轮播
+        setInterval(() => moveCarousel(1), 4000);
+
+        createStars();
+    </script>
+</body>
+</html>
